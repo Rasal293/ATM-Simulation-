@@ -1,0 +1,22 @@
+:root {
+  --atm-surface: #0f172a;
+  --atm-border: #1e293b;
+}
+
+.atm-card {
+  background-color: var(--atm-surface);
+  border: 1px solid var(--atm-border);
+  border-radius: 0.75rem;
+  color: #f8fafc;
+}
+
+body.light-theme {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+body.light-theme .atm-card {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}

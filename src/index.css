@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif;
+    --font-sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Futuristic subtle cyber-grid + ambient radial accent */
+.nexus-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(6, 182, 212, 0.08), transparent 40%),
+    radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.1), transparent 42%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.dark .nexus-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(6, 182, 212, 0.12), transparent 42%),
+    radial-gradient(circle at 84% 16%, rgba(59, 130, 246, 0.14), transparent 44%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Glassmorphism surface */
+.nexus-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.08);
+}
+
+.dark .nexus-glass {
+  background: rgba(10, 18, 36, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow: 0 12px 36px -14px rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.nexus-glow-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.nexus-glow-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px -4px rgba(6, 182, 212, 0.45);
+}
+
+.nexus-page-enter {
+  animation: nexusFadeSlide 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes nexusFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nexusFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.75;
+  }
+}
+
+.nexus-particle {
+  animation: nexusFloat 6s ease-in-out infinite;
+}
+
+/* Accessibility Font Scaling */
+html.font-large,
+html.large-text {
+  font-size: 17.5px;
+}
+
+html.font-xlarge {
+  font-size: 19.5px;
+}
+
+/* High Contrast Accessibility Mode */
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast .nexus-glass,
+html.high-contrast header,
+html.high-contrast aside,
+html.high-contrast footer,
+html.high-contrast input,
+html.high-contrast select {
+  background-color: #050505 !important;
+  border-color: #facc15 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast *:focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-page-enter,
+  .nexus-particle {
+    animation: none !important;
+  }
+  .nexus-glow-btn {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

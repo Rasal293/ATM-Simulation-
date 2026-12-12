@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Trust Smart ATM",
+  "description": "Smart ATM Simulation System and Interactive 3D ATM Explorer with BCrypt authentication, atomic banking operations, QR receipts, admin console, and full Java Spring Boot + MySQL codebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
